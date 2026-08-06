@@ -17,7 +17,7 @@ const PLAYWRIGHT =
 const { chromium } = await import(PLAYWRIGHT)
 
 const OUT = process.env.OUT ?? '/tmp'
-const BASE = 'http://localhost:4200'
+const BASE = process.env.BASE ?? 'http://localhost:4200'
 const browser = await chromium.launch()
 const fails = []
 const ok = (label, cond, extra = '') =>
