@@ -47,6 +47,21 @@ function normalise(v: string): string {
 }
 
 /**
+ * People type sentences, not keywords: "we send people to site", "how do I stop
+ * quoting twice". Without this list the function words match the prose in every
+ * system's `problem` paragraph and the result is all five, ranked by accident.
+ */
+const STOPWORDS = new Set([
+  'a', 'about', 'all', 'am', 'an', 'and', 'any', 'are', 'as', 'at', 'be', 'been', 'but', 'by',
+  'can', 'do', 'does', 'each', 'every', 'for', 'from', 'get', 'go', 'goes', 'had', 'has', 'have',
+  'how', 'i', 'if', 'in', 'into', 'is', 'it', 'its', 'keep', 'lot', 'make', 'me', 'my', 'need',
+  'no', 'not', 'of', 'on', 'one', 'or', 'our', 'out', 'so', 'some', 'that', 'the', 'their',
+  'them', 'then', 'there', 'they', 'thing', 'things', 'this', 'to', 'too', 'up', 'us', 'use',
+  'want', 'was', 'we', 'what', 'when', 'where', 'which', 'who', 'will', 'with', 'would', 'you',
+  'your',
+])
+
+/**
  * Score one term against one value.
  *
  * Whole-value equality beats a word starting with the term, which beats the
@@ -68,7 +83,11 @@ export function search(query: string): Hit[] {
   const q = normalise(query)
   if (!q) return []
 
-  const terms = q.split(' ').filter((t) => t.length >= 2)
+  const all = q.split(' ').filter((t) => t.length >= 2)
+  // Keep the stopwords only if that is genuinely all the visitor typed, so a
+  // one-word query like "one" still does something rather than nothing.
+  const meaningful = all.filter((t) => !STOPWORDS.has(t))
+  const terms = meaningful.length > 0 ? meaningful : all
   if (terms.length === 0) return []
 
   const hits: Hit[] = []
@@ -105,7 +124,12 @@ export function search(query: string): Hit[] {
     hits.push({ system, score, reasons: [...reasons].slice(0, 3) })
   }
 
-  return hits.sort((a, b) => b.score - a.score)
+  hits.sort((a, b) => b.score - a.score)
+
+  // Showing five results for every query teaches a visitor that the field is
+  // decorative. Anything scoring well below the best answer is not an answer.
+  const top = hits[0]?.score ?? 0
+  return hits.filter((h) => h.score >= top * 0.45)
 }
 
 /** Prompts under the field. Each one returns something. */
