@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+
+/* ---- Halcyon ------------------------------------------------------------
+   Tokens follow halcyon.uno so the showcase reads as the same company. The
+   non-negotiables from that site apply here too: no gradients, no drop
+   shadows, no glow, no icons. Gold is for numbers and emphasis, never a large
+   fill. Restraint is the differentiator.
+------------------------------------------------------------------------- */
+@theme {
+  --color-obsidian: #0c0c0c;
+  --color-charcoal: #161616;
+  --color-raised: #1a1a1a;
+  --color-smoke: #2c2c2c;
+  --color-hairline: #1c1c1c;
+  --color-gold: #c49a38;
+  --color-goldhover: #d4ab48;
+  --color-golddim: #4a3f1e;
+  --color-teal: #1e7a72;
+  --color-offwhite: #f0eeea;
+  --color-body: #b8b4ae;
+  --color-stone: #888480;
+  --color-faint: #5f5c58;
+
+  --font-sans: 'Jost', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-obsidian);
+}
+
+body {
+  margin: 0;
+  background: var(--color-obsidian);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 300;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Section labels, the site's own convention. */
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-teal);
+}
+
+/* The 18px gold hairline used as a divider on the main site. */
+.goldbar {
+  display: block;
+  width: 18px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+::selection {
+  background: var(--color-golddim);
+  color: var(--color-offwhite);
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* The search field is an underline, not a box, so it carries its own focus
+   indicator: the rule beneath it turns gold and thickens. A box outline around
+   a full-width rule looks like a bug. */
+.searchfield {
+  border-bottom: 1px solid var(--color-smoke);
+  padding-bottom: 16px;
+}
+
+.searchfield:focus {
+  outline: none;
+  border-bottom-color: var(--color-gold);
+  border-bottom-width: 2px;
+  padding-bottom: 15px;
+}
+
+/* WebKit draws its own clear button, which collides with ours. */
+.searchfield::-webkit-search-cancel-button,
+.searchfield::-webkit-search-decoration {
+  appearance: none;
+  display: none;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: riseIn 260ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
