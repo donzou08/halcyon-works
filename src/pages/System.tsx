@@ -20,8 +20,10 @@ export default function SystemPage() {
   return (
     <Page>
       <article className="mx-auto max-w-[1180px] px-6">
-        {/* Title */}
-        <header className="pt-12 pb-10">
+        {/* Title. Kept short on a phone so the application is not buried under
+            preamble: on a 390px screen every extra paragraph here is another
+            screenful between the visitor and the thing they came to press. */}
+        <header className="pt-6 pb-6 sm:pt-12 sm:pb-10">
           <Link
             to="/"
             className="text-[0.8rem] text-stone transition-colors hover:text-offwhite"
@@ -29,27 +31,27 @@ export default function SystemPage() {
             All systems
           </Link>
 
-          <div className="mt-8 flex flex-wrap items-start justify-between gap-6">
+          <div className="mt-5 flex flex-wrap items-start justify-between gap-x-6 gap-y-3 sm:mt-8">
             <div className="max-w-3xl">
               {niche && <span className="label">{niche.name}</span>}
-              <h1 className="display mt-5 text-[2.4rem] leading-[1.05] text-offwhite sm:text-[3.4rem]">
+              <h1 className="display mt-3 text-[2rem] leading-[1.05] text-offwhite sm:mt-5 sm:text-[3.4rem]">
                 {system.name}
               </h1>
-              <p className="mt-6 max-w-2xl text-[1.02rem] leading-relaxed text-body">
+              <p className="mt-3 max-w-2xl text-[0.95rem] leading-relaxed text-body sm:mt-6 sm:text-[1.02rem]">
                 {system.tagline}
               </p>
             </div>
             <ProvenanceTag value={system.provenance} />
           </div>
+        </header>
+
+        {/* The demo, as high up the page as it can go */}
+        <section className="pb-10 sm:pb-14">
+          <DemoFrame system={system} />
 
           <p className="mt-6 max-w-2xl border-l border-smoke pl-5 text-[0.86rem] leading-relaxed text-stone">
             {PROVENANCE_NOTE[system.provenance]}
           </p>
-        </header>
-
-        {/* The demo, as high up the page as it can go */}
-        <section className="pb-14">
-          <DemoFrame system={system} />
         </section>
 
         {/* What to try */}
