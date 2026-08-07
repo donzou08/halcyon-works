@@ -11,8 +11,14 @@ const ok = (l, c, x = '') => { console.log(`${c ? 'PASS' : 'FAIL'}  ${l}${x ? ' 
 for (const slug of ['quotation', 'supervisor', 'tender', 'foundry', 'command-center']) {
   const ctx = await b.newContext({ ...phone })
   const p = await ctx.newPage()
+  const errs = []
+  p.on('pageerror', (e) => errs.push('THROWN: ' + e.message))
+  p.on('console', (m) => m.type() === 'error' && errs.push('CONSOLE: ' + m.text().slice(0, 70)))
   await p.goto(`${U}/system/${slug}`, { waitUntil: 'networkidle' })
   await p.waitForTimeout(600)
+
+  // A page that throws is broken even when every other assertion passes.
+  ok(`${slug}: no console errors`, errs.length === 0, errs[0] ?? '')
 
   // 1. Is the launch button reachable without a marathon scroll?
   const btn = p.getByRole('button', { name: 'Open the demo' })

@@ -7,10 +7,21 @@ export const CONTACT = {
   founder: 'Sanjith Dhandapani',
 }
 
-/** React Router keeps scroll position across routes; a new page should start at the top. */
+/**
+ * React Router keeps scroll position across routes; a new page should start at
+ * the top.
+ *
+ * The body here must stay a block. Written as `useEffect(() => window.scrollTo(0, 0))`
+ * the arrow returns whatever scrollTo yields, React takes that as the cleanup
+ * function and calls it on unmount, and the whole tree dies with "destroy is not
+ * a function". Because this component sits above every route, that took down
+ * every page on the site, including the ones with no demo on them.
+ */
 export function ScrollToTop() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
   return null
 }
 

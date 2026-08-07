@@ -24,6 +24,42 @@ const ok = (label, cond, extra = '') =>
   console.log(`${cond ? 'PASS' : 'FAIL'}  ${label}${extra ? ' :: ' + extra : ''}`) ||
   (!cond && fails.push(label))
 
+// ---- 0. No page may throw, and the demo must actually be in the DOM ---------
+//
+// This section exists because of a real escape. A `useEffect` written with a
+// concise arrow body returned a value React took for a cleanup function, and
+// calling it on unmount killed the tree on every route. The suite below still
+// passed, because it only ever asserted that things rendered and never that the
+// console was clean, and the crash happened after the assertions it cared about.
+// Console errors are now failures, checked at the desktop widths people use.
+{
+  const SIZES = [
+    [1920, 1080],
+    [1440, 900],
+    [1366, 768],
+    [1280, 720],
+  ]
+  for (const [w, h] of SIZES) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } })
+    const p = await ctx.newPage()
+    const errs = []
+    p.on('pageerror', (e) => errs.push('THROWN: ' + e.message))
+    p.on('console', (m) => m.type() === 'error' && errs.push('CONSOLE: ' + m.text().slice(0, 80)))
+
+    for (const path of ['/', '/system/quotation', '/system/command-center', '/nope']) {
+      await p.goto(`${BASE}${path}`, { waitUntil: 'networkidle' })
+      await p.waitForTimeout(1200)
+    }
+    ok(`${w}x${h}: no console errors on any route`, errs.length === 0, errs[0] ?? '')
+
+    // The demo frame is the entire point of a system page; prove it is present.
+    await p.goto(`${BASE}/system/quotation`, { waitUntil: 'networkidle' })
+    await p.waitForTimeout(2200)
+    ok(`${w}x${h}: demo frame present on desktop`, (await p.locator('iframe').count()) === 1)
+    await ctx.close()
+  }
+}
+
 // ---- 1. Command Center: one click must move four panels ---------------------
 {
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 950 } })
