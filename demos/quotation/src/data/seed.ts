@@ -1,18 +1,32 @@
 /**
  * ============================================================================
- *  DEMO DATA — 100% FICTIONAL
+ *  SEED DATA · ENTIRELY FICTIONAL
  * ============================================================================
  *
- * Every value in this file is invented for demonstration purposes. The company,
- * its customers, the people, the GSTINs, the phone numbers, the addresses and
- * all the rates are made up. Nothing here comes from any real business.
+ * Every value in this file is invented. The company, its customers, the people,
+ * the GSTINs, the phone numbers, the addresses and all the rates are made up.
+ * Nothing here comes from any real business.
  *
- * "Meridian Industrial Flooring Pvt Ltd" is a fictional Chennai flooring
- * contractor used across both Halcyon portfolio demos so the two tell one
- * coherent story.
+ * "Meridian Contracts Pvt Ltd" is a fictional general contractor used across
+ * both portfolio demos so the two tell one coherent story.
  *
- * The GSTIN below (33AAAAA0000A1Z5) is a deliberately obvious placeholder: the
- * 33 prefix is Tamil Nadu's real state code, the rest is filler.
+ * Two deliberate choices, both of which matter:
+ *
+ * 1. **General contracting, not one trade.** The catalogue is site work priced
+ *    by area: preparation, screeds, plaster, waterproofing, paint, partitions,
+ *    ceilings, tiling, coatings. A contractor in any of those trades should
+ *    recognise their own rate card here rather than somebody else's.
+ *
+ * 2. **Spread across India, not one state.** Sites sit in Maharashtra, Gujarat,
+ *    Haryana, Punjab and Telangana. Meridian is registered in Maharashtra, so
+ *    the Maharashtra site bills CGST plus SGST and the rest bill IGST. That is
+ *    the tax split doing real work rather than being described, and it means no
+ *    screen reads as belonging to one region.
+ *
+ * Site labels are structural (Warehouse B, Tower A, Plant 2) because that is
+ * how contractors actually refer to sites, and because it keeps geography off
+ * every list, dropdown and dashboard. The full address appears only on the
+ * quotation document itself.
  * ============================================================================
  */
 
@@ -33,71 +47,81 @@ type SystemSpec = {
   description: string
 }
 
-/** Invented rate card. Category names are generic industry terms; every figure
- *  is fictional and chosen only to look plausible in a demo. */
+/** Invented rate card for a general contractor. Every figure is fictional and
+ *  chosen only to sit in a plausible national range. */
 const RATE_CARD: SystemSpec[] = [
   {
-    id: 'epoxy-coat-300',
-    name: '300 Micron Epoxy Coating',
-    category: 'Epoxy',
-    ratePerSqFt: 58,
-    thicknessMm: 0.3,
-    description: 'Two-coat roller-applied epoxy for light-traffic areas',
+    id: 'prep-clear',
+    name: 'Site preparation and clearing',
+    category: 'Preparation',
+    ratePerSqFt: 18,
+    description: 'Debris removal, grinding and surface make-good before work starts',
   },
   {
-    id: 'epoxy-sl-2mm',
-    name: '2mm Epoxy Self-Levelling Flooring',
-    category: 'Epoxy',
-    ratePerSqFt: 145,
-    thicknessMm: 2,
-    description: 'Seamless self-smoothing epoxy screed',
+    id: 'screed-50',
+    name: 'Floor screed, 50mm',
+    category: 'Civil works',
+    ratePerSqFt: 95,
+    thicknessMm: 50,
+    description: 'Levelling screed laid to falls where required',
   },
   {
-    id: 'epoxy-sl-3mm',
-    name: '3mm Epoxy Self-Levelling Flooring',
-    category: 'Epoxy',
+    id: 'screed-75',
+    name: 'Floor screed, 75mm',
+    category: 'Civil works',
+    ratePerSqFt: 128,
+    thicknessMm: 75,
+    description: 'Heavier build where the slab carries wheeled loads',
+  },
+  {
+    id: 'plaster-int',
+    name: 'Internal wall plastering',
+    category: 'Civil works',
+    ratePerSqFt: 42,
+    description: 'Two coat cement plaster, rendered and rubbed smooth',
+  },
+  {
+    id: 'waterproof-roof',
+    name: 'Waterproofing, exposed roof',
+    category: 'Waterproofing',
+    ratePerSqFt: 88,
+    description: 'Membrane system with protective screed over',
+  },
+  {
+    id: 'paint-2coat',
+    name: 'Painting, primer and two coats',
+    category: 'Finishes',
+    ratePerSqFt: 34,
+    description: 'Surface preparation, one primer coat and two finish coats',
+  },
+  {
+    id: 'partition-gyp',
+    name: 'Gypsum partition, both faces',
+    category: 'Finishes',
+    ratePerSqFt: 135,
+    description: 'Steel stud frame, boarded and taped both sides',
+  },
+  {
+    id: 'ceiling-grid',
+    name: 'Grid false ceiling',
+    category: 'Finishes',
+    ratePerSqFt: 110,
+    description: 'Exposed grid with mineral fibre tiles and edge trim',
+  },
+  {
+    id: 'tiling-vit',
+    name: 'Vitrified floor tiling',
+    category: 'Finishes',
+    ratePerSqFt: 165,
+    description: 'Laid on adhesive bed, joints grouted and cleaned',
+  },
+  {
+    id: 'coat-industrial',
+    name: 'Industrial floor coating, 3mm',
+    category: 'Coatings',
     ratePerSqFt: 185,
     thicknessMm: 3,
-    description: 'Heavier build for forklift traffic',
-  },
-  {
-    id: 'epoxy-sl-5mm',
-    name: '5mm Epoxy Self-Levelling Flooring',
-    category: 'Epoxy',
-    ratePerSqFt: 255,
-    thicknessMm: 5,
-    description: 'Heavy-duty build for impact-loaded bays',
-  },
-  {
-    id: 'pu-concrete-6mm',
-    name: '6mm PU Concrete Flooring',
-    category: 'PU Concrete',
-    ratePerSqFt: 310,
-    thicknessMm: 6,
-    description: 'Thermal-shock and chemical resistant — wet process areas',
-  },
-  {
-    id: 'esd-2mm',
-    name: '2mm ESD (Anti-Static) Flooring',
-    category: 'ESD',
-    ratePerSqFt: 210,
-    thicknessMm: 2,
-    description: 'Conductive grid with earthing — electronics & clean rooms',
-  },
-  {
-    id: 'anti-skid-1mm',
-    name: '1mm Anti-Skid Coating',
-    category: 'Anti-Skid',
-    ratePerSqFt: 95,
-    thicknessMm: 1,
-    description: 'Broadcast aggregate finish for ramps and wet zones',
-  },
-  {
-    id: 'floor-hardener',
-    name: 'Floor Hardener / Densifier',
-    category: 'Densifier',
-    ratePerSqFt: 42,
-    description: 'Lithium silicate densifier with mechanical polish',
+    description: 'Seamless coating for plant and warehouse floors',
   },
 ]
 
@@ -112,23 +136,23 @@ export const DEFAULT_SYSTEMS: FlooringSystem[] = RATE_CARD.map((s) => ({
 
 export const DEFAULT_CONFIG: AppConfig = {
   company: {
-    name: 'Meridian Industrial Flooring Pvt Ltd',
-    tagline: 'Industrial Epoxy · PU · Protective Flooring',
+    name: 'Meridian Contracts Pvt Ltd',
+    tagline: 'General Contracting · Civil · Finishes · Site Services',
     addressLines: [
-      'No. 14, Second Main Road, Industrial Estate',
-      'Guindy, Chennai - 600032, Tamil Nadu',
+      'Unit 7, Phase II Industrial Area',
+      'Pimpri, Pune - 411018, Maharashtra',
     ],
-    gstNumber: '33AAAAA0000A1Z5',
+    gstNumber: '27AAAAA0000A1Z5',
     sacCode: '995473',
     phone: '+91 90000 00010',
-    email: 'projects@meridianflooring.example',
-    website: 'meridianflooring.example',
-    signatoryName: 'Ravi Meridian',
+    email: 'projects@meridiancontracts.example',
+    website: 'meridiancontracts.example',
+    signatoryName: 'R. Menon',
     signatoryTitle: 'Managing Director',
-    quotePrefix: 'MIF/QTN',
+    quotePrefix: 'MC/QTN',
   },
   systems: DEFAULT_SYSTEMS,
-  filler: { name: 'Epoxy Filler Compound (undulations & potholes)', ratePerKg: 185 },
+  filler: { name: 'Crack filling and surface repair compound', ratePerKg: 185 },
   lineWidths: [
     { id: 'w2', label: '2 inch', ratePerFoot: 22 },
     { id: 'w3', label: '3 inch', ratePerFoot: 28 },
@@ -138,133 +162,133 @@ export const DEFAULT_CONFIG: AppConfig = {
   sgstRate: 0.09,
   igstRate: 0.18,
   bankDetails: {
-    accountName: 'Meridian Industrial Flooring Pvt Ltd',
+    accountName: 'Meridian Contracts Pvt Ltd',
     accountNumber: '0000 0000 0000',
-    bank: 'Demo Bank of India',
-    branch: 'Guindy, Chennai',
-    ifsc: 'DEMO0000001',
+    bank: 'Sample Bank of India',
+    branch: 'Pimpri',
+    ifsc: 'SAMP0000001',
   },
-  warranty: 'Twelve (12) months from the date of handover against delamination and material defects, subject to the floor being used within the agreed loading and chemical exposure limits.',
-  defaultSubject: 'Quotation for Industrial Flooring Work',
+  warranty: 'Twelve (12) months from the date of handover against workmanship and material defects, subject to the works being used within the agreed loading and exposure limits.',
+  defaultSubject: 'Quotation for Site Works',
   paymentTerms: [
     '50% advance along with the Purchase Order.',
     '40% on receipt of material at site and before commencement of work.',
     '10% on completion and submission of bills.',
-    'Purchase Order for materials and Work Order for application to be raised in the name of Meridian Industrial Flooring Pvt Ltd, Chennai.',
+    'Purchase Order for materials and Work Order for execution to be raised in the name of Meridian Contracts Pvt Ltd.',
   ],
   supportRequired: [
-    '24-hour working access to the application area.',
+    '24-hour working access to the work area.',
     'Water and electricity free of cost at site.',
     'Secure covered space to store our materials at site.',
-    'Area to be coated must be barricaded and free of traffic during and after application.',
-    'No dust-generating or water-splashing work in adjacent areas while the coating is wet.',
+    'Work area to be barricaded and free of traffic during and after execution.',
+    'No dust-generating or water-splashing work in adjacent areas while finishes are curing.',
     'All machinery and equipment in the area to be protected and covered by the client.',
   ],
   validityDays: 30,
   rounding: { decimals: 2, step: 0 },
 }
 
-// ---- Fictional customers & sites -------------------------------------------
+// ---- Fictional customers and sites -----------------------------------------
 
 export const DEMO_CUSTOMERS: Customer[] = [
   {
-    id: 'cust-orion',
-    code: 'MIF/C/0001',
-    name: 'Orion Auto Components Pvt Ltd',
-    address: 'Plot 22, Ambattur Industrial Estate, Chennai - 600058',
-    gstNumber: '33BBBBB1111B1Z4',
+    id: 'cust-northgate',
+    code: 'MC/C/0001',
+    name: 'Northgate Logistics Park Pvt Ltd',
+    address: 'Survey No. 214, Hinjawadi Phase II, Pune - 411057',
+    gstNumber: '27BBBBB1111B1Z4',
   },
   {
-    id: 'cust-sunrise',
-    code: 'MIF/C/0002',
-    name: 'Sunrise Pharma Industries',
-    address: 'Survey No. 118, SIPCOT Phase II, Sriperumbudur - 602105',
-    gstNumber: '33CCCCC2222C1Z3',
+    id: 'cust-vantage',
+    code: 'MC/C/0002',
+    name: 'Vantage Cold Chain Ltd',
+    address: 'Plot 61, Sanand Industrial Estate, Ahmedabad - 382330',
+    gstNumber: '24CCCCC2222C1Z3',
   },
   {
-    id: 'cust-coastal',
-    code: 'MIF/C/0003',
-    name: 'Coastal Cold Storage Ltd',
-    address: 'Kamarajar Port Road, Ennore, Chennai - 600057',
-    gstNumber: '33DDDDD3333D1Z2',
+    id: 'cust-crestwood',
+    code: 'MC/C/0003',
+    name: 'Crestwood Hospitality Group',
+    address: 'Sector 48, Sohna Road, Gurugram - 122018',
+    gstNumber: '06DDDDD3333D1Z2',
   },
   {
-    id: 'cust-bluewave',
-    code: 'MIF/C/0004',
-    name: 'Bluewave Electronics Manufacturing',
-    address: 'Oragadam Industrial Corridor, Kancheepuram - 602105',
-    gstNumber: '33EEEEE4444E1Z1',
+    id: 'cust-silverline',
+    code: 'MC/C/0004',
+    name: 'Silverline Textiles Ltd',
+    address: 'Focal Point Phase VI, Ludhiana - 141010',
+    gstNumber: '03EEEEE4444E1Z1',
   },
 ]
 
 /**
- * Bluewave has a second site in Andhra Pradesh. That is deliberate: it lets the
- * demo show the CGST+SGST → IGST switch happening live when the site changes,
- * without inventing another customer.
+ * Silverline has a second site in Telangana. That is deliberate: Meridian is
+ * registered in Maharashtra, so switching sites moves the quote between
+ * CGST+SGST and IGST live, without inventing another customer.
  */
 export const DEMO_SITES: Site[] = [
   {
-    id: 'site-orion-ambattur',
-    customerId: 'cust-orion',
-    label: 'Ambattur — Machine Shop',
-    address: 'Plot 22, Ambattur Industrial Estate, Chennai',
-    pincode: '600058',
-    state: 'Tamil Nadu',
-    contactName: 'Mr. G. Sekar',
+    id: 'site-northgate-warehouse-b',
+    customerId: 'cust-northgate',
+    label: 'Warehouse B',
+    address: 'Survey No. 214, Hinjawadi Phase II, Pune',
+    pincode: '411057',
+    state: 'Maharashtra',
+    contactName: 'Mr. G. Deshpande',
     contactPhone: '+91 90000 00021',
-    contactEmail: 'sekar@orionauto.example',
+    contactEmail: 'gd@northgatepark.example',
   },
   {
-    id: 'site-sunrise-sipcot',
-    customerId: 'cust-sunrise',
-    label: 'Sriperumbudur — Formulation Block',
-    address: 'Survey No. 118, SIPCOT Phase II, Sriperumbudur',
-    pincode: '602105',
-    state: 'Tamil Nadu',
-    contactName: 'Ms. L. Priya',
+    id: 'site-vantage-coldstore-2',
+    customerId: 'cust-vantage',
+    label: 'Cold Store 2',
+    address: 'Plot 61, Sanand Industrial Estate, Ahmedabad',
+    pincode: '382330',
+    state: 'Gujarat',
+    contactName: 'Ms. L. Bhatt',
     contactPhone: '+91 90000 00022',
-    contactEmail: 'priya@sunrisepharma.example',
+    contactEmail: 'bhatt@vantagecold.example',
   },
   {
-    id: 'site-coastal-ennore',
-    customerId: 'cust-coastal',
-    label: 'Ennore — Cold Store 2',
-    address: 'Kamarajar Port Road, Ennore, Chennai',
-    pincode: '600057',
-    state: 'Tamil Nadu',
-    contactName: 'Mr. D. Ramesh',
+    id: 'site-crestwood-tower-a',
+    customerId: 'cust-crestwood',
+    label: 'Tower A, Podium Level',
+    address: 'Sector 48, Sohna Road, Gurugram',
+    pincode: '122018',
+    state: 'Haryana',
+    contactName: 'Mr. D. Rathore',
     contactPhone: '+91 90000 00023',
-    contactEmail: 'ramesh@coastalcold.example',
+    contactEmail: 'rathore@crestwood.example',
   },
   {
-    id: 'site-bluewave-oragadam',
-    customerId: 'cust-bluewave',
-    label: 'Oragadam — SMT Line',
-    address: 'Oragadam Industrial Corridor, Kancheepuram',
-    pincode: '602105',
-    state: 'Tamil Nadu',
-    contactName: 'Mr. S. Vinoth',
+    id: 'site-silverline-unit-4',
+    customerId: 'cust-silverline',
+    label: 'Unit 4, Dye House',
+    address: 'Focal Point Phase VI, Ludhiana',
+    pincode: '141010',
+    state: 'Punjab',
+    contactName: 'Mr. S. Grewal',
     contactPhone: '+91 90000 00024',
-    contactEmail: 'vinoth@bluewave.example',
+    contactEmail: 'grewal@silverlinetex.example',
   },
   {
-    id: 'site-bluewave-sricity',
-    customerId: 'cust-bluewave',
-    label: 'Sri City — New Plant (Andhra Pradesh)',
-    address: 'Sri City SEZ, Tada, Tirupati District',
-    pincode: '517646',
-    state: 'Andhra Pradesh',
-    contactName: 'Mr. S. Vinoth',
+    id: 'site-silverline-plant-2',
+    customerId: 'cust-silverline',
+    label: 'Plant 2',
+    address: 'Bollaram Industrial Area, Medak District',
+    pincode: '502325',
+    state: 'Telangana',
+    contactName: 'Mr. S. Grewal',
     contactPhone: '+91 90000 00024',
-    contactEmail: 'vinoth@bluewave.example',
+    contactEmail: 'grewal@silverlinetex.example',
   },
 ]
 
-/** Fictional team. Ravi is the owner; the other two are sales reps. */
+/** Fictional team. Menon is the owner; Sharma is a sales rep. */
 export const DEMO_USERS = [
-  { id: 'u-ravi', name: 'Ravi Meridian', role: 'owner' as const, title: 'Managing Director' },
-  { id: 'u-sales', name: 'N. Bhaskar', role: 'sales' as const, title: 'Sales Executive' },
+  { id: 'u-owner', name: 'R. Menon', role: 'owner' as const, title: 'Managing Director' },
+  { id: 'u-sales', name: 'A. Sharma', role: 'sales' as const, title: 'Sales Executive' },
 ]
 
-/** Next serial the demo will hand out. Seeded history occupies 0038–0042. */
+/** Next serial the demo will hand out. Seeded history occupies 0038 to 0042. */
 export const NEXT_SERIAL_NUMBER = 43

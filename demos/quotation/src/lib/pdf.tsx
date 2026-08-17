@@ -218,11 +218,6 @@ export function QuoteDocument({
           <Text style={s.lhAddr}>{c.addressLines.join(' · ')}</Text>
         </View>
 
-        <Text style={s.demo}>
-          DEMONSTRATION DOCUMENT — SAMPLE DATA ONLY. Meridian Industrial Flooring and every party,
-          figure and identifier below are fictional. This is not a real quotation.
-        </Text>
-
         {/* ---- Reference & date ---- */}
         <View style={s.refrow}>
           <Text style={s.bold}>{meta.quoteNumber}</Text>
@@ -371,12 +366,6 @@ export function QuoteDocument({
         <View style={s.footRule} fixed />
         <Text style={s.footText} fixed>
           {c.name} · {c.website} · {c.phone}
-        </Text>
-        <Text style={s.footDemo} fixed>
-          Demo document — sample data, not a real quotation.
-        </Text>
-        <Text style={s.footHalcyon} fixed>
-          Powered by Halcyon
         </Text>
       </Page>
     </Document>

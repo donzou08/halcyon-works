@@ -19,12 +19,12 @@ import {
 
 /** Coverage categories, and the unit each is measured in. */
 const CATEGORIES: { id: CoverageCategory; label: string; unit: string; thickness: boolean }[] = [
-  { id: 'surface_prep', label: 'Surface preparation', unit: 'sqm', thickness: false },
-  { id: 'primer', label: 'Primer', unit: 'sqm', thickness: false },
-  { id: 'screed', label: 'Screed / body coat', unit: 'sqm', thickness: true },
-  { id: 'top_coat', label: 'Top coat', unit: 'sqm', thickness: true },
+  { id: 'surface_prep', label: 'Site preparation', unit: 'sqm', thickness: false },
+  { id: 'primer', label: 'First fix', unit: 'sqm', thickness: false },
+  { id: 'screed', label: 'Second fix', unit: 'sqm', thickness: true },
+  { id: 'top_coat', label: 'Finishing', unit: 'sqm', thickness: true },
   { id: 'line_marking', label: 'Line marking', unit: 'rft', thickness: false },
-  { id: 'filling', label: 'Filling material', unit: 'kg', thickness: false },
+  { id: 'filling', label: 'Filling and repair', unit: 'kg', thickness: false },
 ]
 
 interface CovRow {
@@ -152,7 +152,7 @@ export default function CheckOut() {
             </button>
           </div>
           <p className="mb-2 px-1 text-xs text-slate-400">
-            Area coated or material used. Required — the day can't be closed without it, and this is
+            Area coated or material used. Required. The day can't be closed without it, and this is
             what the owner's progress percentages are worked out from.
           </p>
 
@@ -220,7 +220,7 @@ export default function CheckOut() {
           />
         </Field>
 
-        <Field label="Photos" hint="After photos — strongly recommended. Nothing is uploaded.">
+        <Field label="Photos" hint="After photos, strongly recommended. Nothing is uploaded.">
           <PhotoInput photos={photos} onChange={setPhotos} />
         </Field>
       </div>

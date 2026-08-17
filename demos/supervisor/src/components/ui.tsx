@@ -21,7 +21,7 @@ export function Logo({ className = '' }: { className?: string }) {
       <span className="leading-none">
         <span className="block text-[1.05rem] font-extrabold tracking-tight">Meridian</span>
         <span className="block text-[0.58rem] font-semibold tracking-[0.2em] opacity-75">
-          INDUSTRIAL FLOORING
+          GENERAL CONTRACTING
         </span>
       </span>
     </div>
@@ -29,30 +29,28 @@ export function Logo({ className = '' }: { className?: string }) {
 }
 
 /**
- * Quiet "Powered by Halcyon" signature. Plain, non-clickable, muted — a field
- * supervisor tapping around a phone must never be pulled out to a website.
+ * Builder signature. Currently renders nothing.
+ *
+ * Turned off on Sanjith's instruction, 2026-08-10: the demos double as product
+ * creative, and a builder credit inside the product reads as a watermark on
+ * somebody else's software. Provenance is stated on the works site page that
+ * frames the demo, which is where a visitor is actually reading.
+ *
+ * Kept as a component rather than deleted so every call site stays valid and
+ * turning it back on is one return statement.
  */
-export function PoweredByHalcyon({ className = '' }: { className?: string }) {
-  return (
-    <div className={`text-center ${className}`} style={{ fontSize: '12px', color: '#888480' }}>
-      Powered by{' '}
-      <span style={{ fontFamily: "'Cormorant Garamond', serif", letterSpacing: '0.06em' }}>
-        Halcyon
-      </span>
-    </div>
-  )
+export function PoweredByHalcyon({ className: _className = '' }: { className?: string }) {
+  return null
 }
 
-/** Persistent "Demo — Sample Data" indicator, fixed above everything. */
+/**
+ * Sample-data indicator. Currently renders nothing.
+ *
+ * Same instruction. The badge made a finished application look like a mockup.
+ * The data is still entirely invented (see `data/seed.ts`).
+ */
 export function DemoBadge() {
-  return (
-    <div className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-[max(0.4rem,env(safe-area-inset-top))]">
-      <div className="pointer-events-none flex items-center gap-1.5 rounded-full bg-slate-900/90 px-3 py-1 text-[11px] font-semibold tracking-wide text-amber-300 shadow-sm backdrop-blur">
-        <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-        DEMO — SAMPLE DATA
-      </div>
-    </div>
-  )
+  return null
 }
 
 // ---------------------------------------------------------------------------

@@ -215,10 +215,10 @@ export function siteProgress(siteId: string): { overall: number; stages: { stage
   if (!site) return { overall: 0, stages: [] }
 
   const catForStage: Record<string, CoverageEntry['category']> = {
-    'Surface preparation': 'surface_prep',
-    Primer: 'primer',
-    'Screed / body coat': 'screed',
-    'Top coat': 'top_coat',
+    'Site preparation': 'surface_prep',
+    'First fix': 'primer',
+    'Second fix': 'screed',
+    Finishing: 'top_coat',
     'Line marking': 'line_marking',
   }
 
@@ -460,7 +460,7 @@ export function simulateCheckOut(): { ok: boolean; message: string } {
   const site = getSite(active.siteId)
   const sup = getSupervisor(active.supervisorId)
   checkOut(active.id, {
-    actualWork: `${active.targetWork.replace(/\.$/, '')} — completed as planned.`,
+    actualWork: `${active.targetWork.replace(/\.$/, '')}, completed as planned.`,
     stageReached: site?.stages[1] ?? '',
     coverage: [{ category: 'primer', qty: Math.round((site?.areaSqm ?? 500) * 0.35), unit: 'sqm', thicknessMm: null }],
     incompleteReason: '',

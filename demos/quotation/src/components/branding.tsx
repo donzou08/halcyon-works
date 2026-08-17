@@ -64,36 +64,33 @@ export function MeridianLogo({
 }
 
 /**
- * Quiet "Powered by Halcyon" signature. Plain, non-clickable, muted — the
- * smallest text on the screen. Halcyon is the builder, not the headline.
+ * Builder signature. Currently renders nothing.
+ *
+ * Turned off on Sanjith's instruction, 2026-08-10: the demos are used as
+ * product creative, and a builder credit sitting inside the product reads as a
+ * watermark on somebody else's software. Provenance is stated on the works
+ * site around the demo instead, which is where a visitor is actually reading.
+ *
+ * Left as a component rather than deleted so every call site stays valid and
+ * turning it back on is one return statement.
  */
-export function PoweredByHalcyon({ className = '' }: { className?: string }) {
-  return (
-    <div className={`text-center ${className}`} style={{ fontSize: '12px', color: '#888480' }}>
-      Powered by{' '}
-      <span style={{ fontFamily: "'Cormorant Garamond', serif", letterSpacing: '0.06em' }}>
-        Halcyon
-      </span>
-    </div>
-  )
+export function PoweredByHalcyon({ className: _className = '' }: { className?: string }) {
+  return null
 }
 
 /**
- * Persistent "Demo — Sample Data" indicator. Fixed to the top of the viewport
- * so it survives scrolling and screenshots on every screen.
+ * Sample-data indicator. Currently renders nothing.
+ *
+ * Turned off on the same instruction. The badge made a finished application
+ * look like a mockup, which is the opposite of what these screens are for. The
+ * data is still entirely invented (see `data/seed.ts`), and the works site says
+ * so on the page that frames the demo.
  */
 export function DemoBadge() {
-  return (
-    <div className="fixed inset-x-0 top-0 z-40 flex justify-center px-3 pt-[max(0.5rem,env(safe-area-inset-top))]">
-      <div className="pointer-events-none flex items-center gap-1.5 rounded-full bg-slate-900/90 px-3 py-1 text-[11px] font-semibold tracking-wide text-amber-300 shadow-sm backdrop-blur">
-        <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-        DEMO — SAMPLE DATA
-      </div>
-    </div>
-  )
+  return null
 }
 
-/** Spacer that keeps page content clear of the fixed DemoBadge. */
+/** Spacer that used to keep content clear of the fixed DemoBadge. */
 export function DemoBadgeSpacer() {
-  return <div className="h-9" aria-hidden="true" />
+  return null
 }

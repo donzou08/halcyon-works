@@ -25,10 +25,10 @@ export interface Niche {
 
 export const NICHES: Niche[] = [
   {
-    slug: 'flooring',
-    name: 'Industrial flooring and coatings',
+    slug: 'contracting',
+    name: 'General contracting and site works',
     blurb:
-      'Three systems for one contractor: find the job, price the job, run the job. Built for a flooring firm, and the shape of them fits any trade that quotes bespoke work and sends people to site.',
+      'Three systems for one contractor: find the job, price the job, run the job. Built for a firm that quotes work by area and rate, and sends crews to sites it does not own.',
   },
   {
     slug: 'manufacturing',
@@ -93,9 +93,9 @@ export const SYSTEMS: System[] = [
     slug: 'quotation',
     name: 'Quotation Engine',
     tagline: 'A measured-up job turned into a priced, branded PDF before the customer is off the phone.',
-    niche: 'flooring',
+    niche: 'contracting',
     provenance: 'production',
-    client: 'Meridian Industrial Flooring',
+    client: 'Meridian Contracts',
     demo: '/demos/quotation/',
     defaultFrame: 'phone',
     storagePrefixes: ['meridian.demo.', 'meridian.capture.'],
@@ -111,7 +111,7 @@ export const SYSTEMS: System[] = [
     tryThis: [
       'Pick a role to sign in. There is no password.',
       'Start a new quotation and choose one of the four saved customers.',
-      'Enter an area, then add two or three flooring systems and watch the total build.',
+      'Enter an area, then add two or three work items and watch the total build.',
       'Turn on line marking, then open the preview to see the finished PDF.',
     ],
     replaces: ['Excel rate sheets', 'Word templates', 'Waiting on the office for a price'],
@@ -144,9 +144,9 @@ export const SYSTEMS: System[] = [
     slug: 'supervisor',
     name: 'Field Supervisor',
     tagline: 'People go to places, prove they were there, and the owner sees the whole day without making a call.',
-    niche: 'flooring',
+    niche: 'contracting',
     provenance: 'production',
-    client: 'Meridian Industrial Flooring',
+    client: 'Meridian Contracts',
     demo: '/demos/supervisor/',
     defaultFrame: 'phone',
     storagePrefixes: ['meridian.supervisor.', 'meridian.capture.'],
@@ -196,9 +196,9 @@ export const SYSTEMS: System[] = [
     slug: 'tender',
     name: 'Tender Intelligence',
     tagline: 'Nine government procurement portals read every morning, ranked by whether the job is actually worth your time.',
-    niche: 'flooring',
+    niche: 'contracting',
     provenance: 'in-progress',
-    client: 'Meridian Industrial Flooring',
+    client: 'Meridian Contracts',
     demo: '/demos/tender/',
     defaultFrame: 'phone',
     storagePrefixes: ['meridian.tender.'],

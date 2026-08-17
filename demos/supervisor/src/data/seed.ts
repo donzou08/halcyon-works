@@ -4,82 +4,83 @@
  * ============================================================================
  *
  * Every company, person, site, phone number and coordinate below is invented.
- * "Meridian Industrial Flooring Pvt Ltd" is the same fictional Chennai flooring
+ * "Meridian Contracts Pvt Ltd" is the same fictional general
  * contractor used in the companion quotation demo, so the two tell one story.
  *
- * Site coordinates are approximate points in the named industrial areas around
- * Chennai. They exist so GPS check-in works reliably indoors during a meeting:
- * the demo never asks for the viewer's real location.
+ * Site coordinates are approximate points in the named industrial areas, spread
+ * across four states so no screen reads as belonging to one region. They exist
+ * so GPS check-in works reliably indoors during a meeting: the demo never asks
+ * for the viewer's real location.
  * ============================================================================
  */
 
 import type { DemoState, Issue, Site, Supervisor, Visit, WorkDay } from './types'
 
 export const COMPANY = {
-  name: 'Meridian Industrial Flooring Pvt Ltd',
+  name: 'Meridian Contracts Pvt Ltd',
   short: 'Meridian',
-  tagline: 'Industrial Epoxy · PU · Protective Flooring',
-  city: 'Chennai, Tamil Nadu',
+  tagline: 'General Contracting · Civil · Finishes · Site Services',
+  city: 'India',
 }
 
 /** Materials a supervisor can log against a visit. All invented product names. */
 export const MATERIAL_OPTIONS = [
-  'Epoxy primer (20 kg)',
-  'Epoxy base resin (20 kg)',
-  'Hardener (10 kg)',
-  'Quartz aggregate (25 kg)',
-  'PU concrete mortar (25 kg)',
-  'Conductive primer (10 kg)',
+  'Cement (50 kg)',
+  'Screed compound (25 kg)',
+  'Waterproofing membrane (roll)',
+  'Primer, surface (20 L)',
+  'Paint, finish coat (20 L)',
+  'Gypsum board (sheet)',
+  'Ceiling grid and tile (box)',
   'Line marking paint (4 L)',
-  'Thinner / solvent (5 L)',
 ]
 
 export const DEMO_SUPERVISORS: Supervisor[] = [
   {
-    id: 'sup-ravi',
-    name: 'Ravi Meridian',
+    id: 'sup-menon',
+    name: 'Ravi Menon',
     phone: '+91 90000 00010',
     role: 'owner',
-    homeLat: 13.0067,
-    homeLng: 80.2206,
+    homeLat: 18.5913,
+    homeLng: 73.7389,
   },
   {
-    id: 'sup-kumar',
-    name: 'R. Kumar',
+    id: 'sup-sharma',
+    name: 'A. Sharma',
     phone: '+91 90000 00031',
     role: 'supervisor',
-    homeLat: 13.0878,
-    homeLng: 80.2101,
+    homeLat: 18.6011,
+    homeLng: 73.7602,
   },
   {
-    id: 'sup-devi',
-    name: 'A. Devi',
+    id: 'sup-reddy',
+    name: 'S. Reddy',
     phone: '+91 90000 00032',
     role: 'supervisor',
-    homeLat: 13.0418,
-    homeLng: 80.2341,
+    homeLat: 22.9712,
+    homeLng: 72.3801,
   },
   {
-    id: 'sup-palani',
-    name: 'S. Palanisamy',
+    id: 'sup-bose',
+    name: 'D. Bose',
     phone: '+91 90000 00033',
     role: 'supervisor',
-    homeLat: 12.9810,
-    homeLng: 80.1930,
+    homeLat: 28.4089,
+    homeLng: 77.0507,
   },
 ]
 
-const STAGES = ['Surface preparation', 'Primer', 'Screed / body coat', 'Top coat', 'Line marking']
+const STAGES = ['Site preparation', 'First fix', 'Second fix', 'Finishing', 'Line marking']
 
 export const DEMO_SITES: Site[] = [
   {
-    id: 'site-orion',
-    name: 'Orion Auto — Ambattur',
-    client: 'Orion Auto Components Pvt Ltd',
-    address: 'Plot 22, Ambattur Industrial Estate, Chennai 600058',
-    lat: 13.1143,
-    lng: 80.1548,
-    system: '3mm Epoxy Self-Levelling',
+    id: 'site-northgate',
+    name: 'Northgate Logistics · Warehouse B',
+    client: 'Northgate Logistics Park Pvt Ltd',
+    address: 'Survey No. 214, Hinjawadi Phase II, Pune 411057',
+    lat: 18.5921,
+    lng: 73.7382,
+    system: 'Screed and industrial floor coating',
     areaSqm: 1672,
     stages: STAGES,
     startDate: '2026-07-13',
@@ -87,13 +88,13 @@ export const DEMO_SITES: Site[] = [
     active: true,
   },
   {
-    id: 'site-sunrise',
-    name: 'Sunrise Pharma — Sriperumbudur',
-    client: 'Sunrise Pharma Industries',
-    address: 'Survey No. 118, SIPCOT Phase II, Sriperumbudur 602105',
-    lat: 12.9675,
-    lng: 79.943,
-    system: '6mm PU Concrete',
+    id: 'site-vantage',
+    name: 'Vantage Cold Chain · Cold Store 2',
+    client: 'Vantage Cold Chain Ltd',
+    address: 'Plot 61, Sanand Industrial Estate, Ahmedabad 382330',
+    lat: 22.9765,
+    lng: 72.3844,
+    system: 'Floor screed, 75mm',
     areaSqm: 883,
     stages: STAGES.slice(0, 4),
     startDate: '2026-07-20',
@@ -101,13 +102,13 @@ export const DEMO_SITES: Site[] = [
     active: true,
   },
   {
-    id: 'site-coastal',
-    name: 'Coastal Cold Storage — Ennore',
-    client: 'Coastal Cold Storage Ltd',
-    address: 'Kamarajar Port Road, Ennore, Chennai 600057',
-    lat: 13.221,
-    lng: 80.321,
-    system: '6mm PU Concrete + Anti-Skid',
+    id: 'site-crestwood',
+    name: 'Crestwood Hospitality · Tower A',
+    client: 'Crestwood Hospitality Group',
+    address: 'Sector 48, Sohna Road, Gurugram 122018',
+    lat: 28.4142,
+    lng: 77.0431,
+    system: 'Partitions, ceilings and paint',
     areaSqm: 2044,
     stages: STAGES,
     startDate: '2026-07-06',
@@ -115,13 +116,13 @@ export const DEMO_SITES: Site[] = [
     active: true,
   },
   {
-    id: 'site-bluewave',
-    name: 'Bluewave Electronics — Oragadam',
-    client: 'Bluewave Electronics Manufacturing',
-    address: 'Oragadam Industrial Corridor, Kancheepuram 602105',
-    lat: 12.81,
-    lng: 79.95,
-    system: '2mm ESD (Anti-Static)',
+    id: 'site-silverline',
+    name: 'Silverline Textiles · Unit 4',
+    client: 'Silverline Textiles Ltd',
+    address: 'Focal Point Phase VI, Ludhiana 141010',
+    lat: 30.8998,
+    lng: 75.8573,
+    system: 'Waterproofing and screed',
     areaSqm: 1152,
     stages: STAGES,
     startDate: '2026-07-27',
@@ -200,7 +201,7 @@ function pastVisit(
  * Build today's activity relative to the current time, so the dashboard is
  * never empty and never looks stale:
  *
- *  - Orion    → In Progress      (R. Kumar checked in, still on site)
+ *  - Northgate → In Progress      (A. Sharma checked in, still on site)
  *  - Coastal  → Completed Today  (A. Devi checked in and out)
  *  - Sunrise  → Issue Reported   (S. Palanisamy left an open safety issue)
  *  - Bluewave → Not Started
@@ -211,7 +212,7 @@ export function buildSeedState(now = new Date()): DemoState {
   const workDays: WorkDay[] = [
     {
       id: 'wd-kumar',
-      supervisorId: 'sup-kumar',
+      supervisorId: 'sup-sharma',
       date: today,
       type: 'work',
       startTime: hoursAgo(now, 3.5),
@@ -220,7 +221,7 @@ export function buildSeedState(now = new Date()): DemoState {
     },
     {
       id: 'wd-devi',
-      supervisorId: 'sup-devi',
+      supervisorId: 'sup-reddy',
       date: today,
       type: 'work',
       startTime: hoursAgo(now, 6),
@@ -229,7 +230,7 @@ export function buildSeedState(now = new Date()): DemoState {
     },
     {
       id: 'wd-palani',
-      supervisorId: 'sup-palani',
+      supervisorId: 'sup-bose',
       date: today,
       type: 'work',
       startTime: hoursAgo(now, 7),
@@ -242,55 +243,55 @@ export function buildSeedState(now = new Date()): DemoState {
     // ---- Earlier in each project, so progress bars have something behind them ----
     pastVisit(now, {
       id: 'v-orion-h1',
-      siteId: 'site-orion',
-      supervisorId: 'sup-kumar',
+      siteId: 'site-northgate',
+      supervisorId: 'sup-sharma',
       daysAgo: 5,
-      target: 'Shot-blast and grind the full machine shop floor.',
+      target: 'Grind and prepare the full warehouse floor.',
       actual: 'Shot-blasting and grinding completed across the whole floor. Dust extracted and swept.',
-      stage: 'Surface preparation',
+      stage: 'Site preparation',
       coverage: [{ category: 'surface_prep', qty: 1672, unit: 'sqm', thicknessMm: null }],
       headcount: 7,
     }),
     pastVisit(now, {
       id: 'v-orion-h2',
-      siteId: 'site-orion',
-      supervisorId: 'sup-kumar',
+      siteId: 'site-northgate',
+      supervisorId: 'sup-sharma',
       daysAgo: 3,
       target: 'Primer across bays 1 and 2.',
       actual: 'Primer applied across bays 1 and 2 and left to cure overnight.',
-      stage: 'Primer',
+      stage: 'First fix',
       coverage: [{ category: 'primer', qty: 1050, unit: 'sqm', thicknessMm: null }],
       headcount: 6,
     }),
     pastVisit(now, {
       id: 'v-coastal-h1',
-      siteId: 'site-coastal',
-      supervisorId: 'sup-devi',
+      siteId: 'site-crestwood',
+      supervisorId: 'sup-reddy',
       daysAgo: 12,
-      target: 'Surface preparation across both cold chambers.',
+      target: 'Site preparation across the whole podium level.',
       actual: 'Grinding and joint cutting completed across both chambers.',
-      stage: 'Surface preparation',
+      stage: 'Site preparation',
       coverage: [{ category: 'surface_prep', qty: 2044, unit: 'sqm', thicknessMm: null }],
       headcount: 10,
     }),
     pastVisit(now, {
       id: 'v-coastal-h2',
-      siteId: 'site-coastal',
-      supervisorId: 'sup-devi',
+      siteId: 'site-crestwood',
+      supervisorId: 'sup-reddy',
       daysAgo: 8,
       target: 'Primer across both chambers.',
       actual: 'Primer completed across both chambers. Moisture readings within limits.',
-      stage: 'Primer',
+      stage: 'First fix',
       coverage: [{ category: 'primer', qty: 2044, unit: 'sqm', thicknessMm: null }],
       headcount: 8,
     }),
 
     // ---- Today ----
-    // Orion — on site right now.
+    // Northgate: on site right now.
     {
       id: 'v-orion',
-      siteId: 'site-orion',
-      supervisorId: 'sup-kumar',
+      siteId: 'site-northgate',
+      supervisorId: 'sup-sharma',
       date: today,
       status: 'active',
       checkinTime: hoursAgo(now, 2.4),
@@ -298,9 +299,9 @@ export function buildSeedState(now = new Date()): DemoState {
       checkinLng: 80.1551,
       checkinAccuracy: 12,
       checkinDistance: 38,
-      targetWork: 'Complete primer coat across bays 3 and 4, start screed in bay 3.',
+      targetWork: 'Close out first fix in bays 3 and 4, start second fix in bay 3.',
       headcount: 6,
-      materials: ['Epoxy primer (20 kg)', 'Epoxy base resin (20 kg)'],
+      materials: ['Primer, surface (20 L)', 'Screed compound (25 kg)'],
       checkinPhotos: [],
       checkinNotes: 'Floor swept and shot-blasted yesterday. Ready for primer.',
       checkoutTime: null,
@@ -313,8 +314,8 @@ export function buildSeedState(now = new Date()): DemoState {
     // Coastal — completed today.
     {
       id: 'v-coastal',
-      siteId: 'site-coastal',
-      supervisorId: 'sup-devi',
+      siteId: 'site-crestwood',
+      supervisorId: 'sup-reddy',
       date: today,
       status: 'completed',
       checkinTime: hoursAgo(now, 5.5),
@@ -330,19 +331,19 @@ export function buildSeedState(now = new Date()): DemoState {
       checkoutTime: hoursAgo(now, 0.75),
       actualWork:
         'Screed laid across chamber 2. Surface levelled and trowel-finished. Chamber sealed off overnight to cure.',
-      stageReached: 'Screed / body coat',
+      stageReached: 'Second fix',
       coverage: [
         { category: 'screed', qty: 580, unit: 'sqm', thicknessMm: 6 },
         { category: 'filling', qty: 45, unit: 'kg', thicknessMm: null },
       ],
-      incompleteReason: 'Short of the 600 sqm target — last 20 sqm blocked by a pallet stack.',
+      incompleteReason: 'Short of the 600 sqm target. Last 20 sqm blocked by a pallet stack.',
       checkoutPhotos: [],
     },
     // Sunrise — visit closed, but it left an open issue behind.
     {
       id: 'v-sunrise',
-      siteId: 'site-sunrise',
-      supervisorId: 'sup-palani',
+      siteId: 'site-vantage',
+      supervisorId: 'sup-bose',
       date: today,
       status: 'completed',
       checkinTime: hoursAgo(now, 6.5),
@@ -350,15 +351,15 @@ export function buildSeedState(now = new Date()): DemoState {
       checkinLng: 79.9433,
       checkinAccuracy: 15,
       checkinDistance: 41,
-      targetWork: 'Surface preparation and moisture test across the formulation block.',
+      targetWork: 'Site preparation and moisture test across cold store 2.',
       headcount: 4,
       materials: ['Thinner / solvent (5 L)'],
       checkinPhotos: [],
       checkinNotes: '',
       checkoutTime: hoursAgo(now, 2),
       actualWork:
-        'Grinding completed across 340 sqm. Moisture readings taken — two zones came back high.',
-      stageReached: 'Surface preparation',
+        'Grinding completed across 340 sqm. Moisture readings taken. Two zones came back high.',
+      stageReached: 'Site preparation',
       coverage: [{ category: 'surface_prep', qty: 340, unit: 'sqm', thicknessMm: null }],
       incompleteReason: '',
       checkoutPhotos: [],
@@ -368,29 +369,29 @@ export function buildSeedState(now = new Date()): DemoState {
   const issues: Issue[] = [
     {
       id: 'iss-sunrise-1',
-      siteId: 'site-sunrise',
-      supervisorId: 'sup-palani',
+      siteId: 'site-vantage',
+      supervisorId: 'sup-bose',
       type: 'quality',
       severity: 'high',
       description:
-        'Moisture reading above limit in two zones near the wash bay. Cannot prime until it dries or we add a moisture barrier — needs a decision.',
+        'Moisture reading above limit in two zones near the dock doors. Cannot prime until it dries or we add a moisture barrier. Needs a decision.',
       status: 'open',
       photos: [],
       createdAt: hoursAgo(now, 2.1),
       resolvedAt: null,
     },
-    // Deliberately on Orion, not Coastal: Orion already reads "In Progress"
+    // Deliberately on Northgate, not Crestwood: Northgate already reads "In Progress"
     // (someone is on site), so this issue shows up in the owner's attention list
     // without overwriting a status — and it leaves Coastal free to demonstrate
     // "Completed Today". All four dashboard statuses are visible at once.
     {
       id: 'iss-orion-1',
-      siteId: 'site-orion',
-      supervisorId: 'sup-kumar',
+      siteId: 'site-northgate',
+      supervisorId: 'sup-sharma',
       type: 'safety',
       severity: 'medium',
       description:
-        'Forklift route still crosses the freshly primed bay. Barricades requested from the client stores — needs chasing before the screed goes down.',
+        'Forklift route still crosses the freshly primed bay. Barricades requested from the client stores. Needs chasing before the screed goes down.',
       status: 'open',
       photos: [],
       createdAt: hoursAgo(now, 1.5),

@@ -6,9 +6,11 @@ import type { GstMode } from '../types'
  * CGST + SGST on supplies within that state, and IGST on supplies to any
  * other state.
  *
- * Meridian is registered in Tamil Nadu, so TN sites are intra-state.
+ * Meridian is registered in Maharashtra, so Maharashtra sites are intra-state
+ * and everything else is inter-state. The seeded sites deliberately sit in five
+ * different states so both halves of that rule are visible in the demo.
  */
-export const HOME_STATE = 'Tamil Nadu'
+export const HOME_STATE = 'Maharashtra'
 
 export const INDIAN_STATES: string[] = [
   'Andhra Pradesh',
