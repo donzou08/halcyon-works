@@ -83,7 +83,7 @@ export function Footer() {
   return (
     <footer className="mt-24 border-t border-hairline">
       <div className="mx-auto max-w-[1180px] px-6 py-12">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-[1.6fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
               <Mark size={22} />
@@ -114,13 +114,6 @@ export function Footer() {
             <p className="mt-3 text-[0.8rem] text-faint">{CONTACT.founder}, Founder</p>
           </div>
 
-          <div>
-            <div className="label mb-3">About these demos</div>
-            <p className="text-[0.82rem] leading-relaxed text-stone">
-              Every company, person, price and figure in every demonstration on this site is
-              invented. Nothing here is client data, and nothing here is a live system.
-            </p>
-          </div>
         </div>
 
         <div className="mt-10 border-t border-hairline pt-6 text-[0.74rem] text-faint">

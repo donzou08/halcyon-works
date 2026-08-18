@@ -23,8 +23,8 @@ export default function Home() {
           </h1>
           <p className="mt-7 max-w-2xl text-[1rem] leading-relaxed text-body sm:text-[1.08rem]">
             These are not screenshots or a video. Every one is the actual application, running in
-            your browser, filled with invented data so you can press anything without breaking
-            anything. Use them the way your people would.
+            your browser, so you can press anything without breaking anything. Use them the way
+            your people would.
           </p>
         </div>
 
@@ -90,16 +90,11 @@ export default function Home() {
         <section className="mx-auto max-w-[1180px] px-6 pt-20">
           <div className="border-t border-hairline pt-12">
             <span className="label">How to read this page</span>
-            <div className="mt-8 grid gap-10 md:grid-cols-3">
+            <div className="mt-8 grid gap-10 md:grid-cols-2">
               <Note title="Sorted by trade, useful by workflow">
                 The sections above are industries because that is how people look. The tools
                 themselves are not industry software. A system that proves a supervisor went to a
                 site works the same whether the site is a factory floor or a restaurant kitchen.
-              </Note>
-              <Note title="Nothing here is real data">
-                Every business, person, price and figure in every demonstration is invented. Client
-                systems are never shown. Where a demonstration is a rebuild of something running in
-                production, the card says so, and where it is not, the card says that too.
               </Note>
               <Note title="Nothing here is off the shelf">
                 Each of these was built for one business and its actual working method. What

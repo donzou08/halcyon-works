@@ -204,8 +204,8 @@ function LaunchCard({ system, onOpen }: { system: System; onOpen: () => void }) 
     <div className="border border-hairline bg-charcoal p-6">
       <span className="label">The application</span>
       <p className="mt-4 text-[0.95rem] leading-relaxed text-body">
-        This is the real thing, running on your phone, filled with invented data. Press anything.
-        Nothing you do reaches anyone.
+        This is the real thing, running on your phone. Press anything. Nothing you do reaches
+        anyone.
       </p>
       <button
         onClick={onOpen}

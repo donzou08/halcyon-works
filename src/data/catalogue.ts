@@ -354,9 +354,9 @@ export const PROVENANCE_LABEL: Record<Provenance, string> = {
 
 export const PROVENANCE_NOTE: Record<Provenance, string> = {
   production:
-    'A public rebuild of a system in daily use by a client, with every name and figure replaced by invented ones.',
+    'A public rebuild of a system in daily use by a client.',
   'in-progress':
-    'The real system is being built now and is not yet finished. The figures below are from the working system; the demo is a public rebuild with invented data.',
+    'The real system is being built now and is not yet finished. The figures below are from the working system.',
   demonstration:
     'Built to show what the system would do. It has not been deployed for a client, and there are no production figures to quote.',
 }
