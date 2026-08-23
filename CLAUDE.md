@@ -1,5 +1,14 @@
 # The Halcyon Works, project context
 
+> **RETIRED, 2026-08-23. Do not commit to this repo.** It was superseded by
+> `/root/projects/halcyon-site` on 2026-08-13, but work kept landing here anyway:
+> the demo rework of 2026-08-17 and the disclaimer removal of 2026-08-18 both went
+> in here rather than into the successor, so halcyon.uno spent ten days serving a
+> demo older than the one its own case study linked to. Everything below is kept
+> for history. The live showcase is halcyon-site, published to
+> halcyon.uno/theworks. See the 2026-08-23 entry in
+> `halcyon-studio/ops/decisions.md`.
+
 Public showcase of Halcyon's systems, at `/root/projects/halcyon-works`. Created
 2026-08-06. Read `README.md` first for architecture; this file holds the decisions and
 the traps.
