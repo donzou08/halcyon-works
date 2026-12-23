@@ -1,5 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://halcyon.uno",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!demos/).*)",
@@ -9,7 +16,12 @@
   "headers": [
     {
       "source": "/demos/(.*)",
-      "headers": [{ "key": "X-Frame-Options", "value": "SAMEORIGIN" }]
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
     }
   ]
 }
